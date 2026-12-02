@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+.venv
+__pycache__
+*.py[cod]
+*$py.class
+logs
+*.log
+*.pdf
+deploy
+scripts
+.DS_Store
+

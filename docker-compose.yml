@@ -1,0 +1,28 @@
+services:
+  coeurdurisk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coeurdurisk
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: /app/logs/coeur_risk.log
+      LOG_MAX_BYTES: ${LOG_MAX_BYTES:-2000000}
+      LOG_BACKUP_COUNT: ${LOG_BACKUP_COUNT:-5}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      # Configuration SMTP (optionnelle, pour POST /api/email)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USE_STARTTLS: ${SMTP_USE_STARTTLS:-1}
+    volumes:
+      - coeurdurisk_logs:/app/logs
+
+volumes:
+  coeurdurisk_logs:
+
